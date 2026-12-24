@@ -28,6 +28,36 @@ header h1 { font-size: 1.25rem; letter-spacing: -.01em; }
 .garnish { display: none; }
 .garnish.on { display: block; }
 
+.visual { position: relative; touch-action: pan-y; }
+.visual button { display: block; width: 100%; padding: 0; border: 0; border-radius: 16px; background: none; cursor: pointer; }
+.photo { width: 100%; height: min(54vh, 460px); min-height: 260px; object-fit: contain; }
+[hidden] { display: none !important; }
+.hint { text-align: center; }
+.pour { animation: pour .9s cubic-bezier(.2,.7,.2,1); }
+@keyframes pour { from { transform: translateY(270px); } to { transform: none; } }
+.fizz { animation: fizz 1.3s ease-in forwards; }
+@keyframes fizz { to { transform: translateY(var(--rise)); opacity: 0; } }
+.rating { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem; border: 0; padding: 0; }
+.rating legend { float: left; margin-right: .75rem; font-weight: 600; }
+.rating button { font: inherit; font-size: 1.75rem; line-height: 1; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 8px; background: none; color: var(--ink); cursor: pointer; }
+.rating button:hover { background: rgb(43 26 16 / .1); }
+
+.quiz { background: var(--bg); transition: background-color .45s; padding-block: 5rem; }
+.quiz h2, .ranking h2 { font-size: clamp(2rem, 4vw, 3rem); }
+.questions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-block: 2rem; }
+.questions fieldset { border: 0; padding: 0; min-width: 0; }
+.questions legend { font-weight: 800; font-size: 1.25rem; margin-bottom: .75rem; }
+.questions label { display: flex; align-items: center; gap: .6rem; padding: .65rem .85rem; margin-bottom: .5rem; background: var(--paper); border-radius: 12px; cursor: pointer; }
+.questions label:has(:checked) { background: var(--ink); color: var(--paper); }
+.questions label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+.questions input { accent-color: var(--drink); }
+.action { font: inherit; font-weight: 600; color: var(--paper); background: var(--ink); border: 0; border-radius: 12px; padding: .85rem 1.4rem; cursor: pointer; }
+.result { margin-top: 1.5rem; font-size: 1.25rem; max-width: 50ch; min-height: 3.6em; }
+.ranking { padding-top: 5rem; }
+.ranking ol { list-style: none; padding: 0; margin-top: 1.25rem; }
+.ranking li { display: flex; justify-content: space-between; gap: 1rem; padding-block: .8rem; border-bottom: 1px solid rgb(43 26 16 / .2); font-weight: 600; }
+.ranking p { margin-top: 1rem; }
+
 .picker { display: grid; grid-template-columns: repeat(8, 1fr); gap: .5rem; }
 .picker button { font: inherit; font-weight: 600; font-size: .95rem; line-height: 1.2; color: var(--ink); background: var(--paper); border: 2px solid transparent; border-radius: 12px; padding: .75rem .5rem; min-height: 5rem; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left; }
 .picker i { width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--dot); }
@@ -53,9 +83,15 @@ footer p + p { margin-top: .75rem; }
   .note { min-height: 6em; font-size: 1.125rem; }
   .picker { grid-template-columns: repeat(2, 1fr); }
   .picker button { min-height: 3.25rem; flex-direction: row; align-items: center; justify-content: flex-start; gap: .6rem; }
+  .visual { order: -1; }
+  .photo { height: 270px; }
+  .note { min-height: 4.5em; }
+  .questions { grid-template-columns: 1fr; }
+  .quiz { padding-block: 3.5rem; }
+  .ranking { padding-top: 3.5rem; }
   .compare { grid-template-columns: 1fr; padding-block: 3.5rem; gap: 2rem; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
@@ -64,13 +100,21 @@ footer p + p { margin-top: .75rem; }
   <div class="wrap">
     <header><h1>Huit verres</h1><p>Guide non officiel des saveurs Red Bull</p></header>
     <div class="stage">
+      <div>
       <div aria-live="polite">
         <p class="product" id="product">Red Bull Energy Drink</p>
         <h2 id="taste">L’original</h2>
         <p class="note" id="note">Doux et acidulé à la fois. C’est le goût de référence, celui auquel on compare tous les autres.</p>
       </div>
+      <fieldset class="rating" id="rating"><legend>Votre note</legend></fieldset>
+      </div>
+      <div class="visual" id="visual">
+      <button type="button" id="glass" aria-label="Faire pétiller le verre">
+      <img class="photo" id="photo" alt="" hidden>
       <svg class="glass" viewBox="0 0 400 440" aria-hidden="true">
         <ellipse cx="200" cy="418" rx="112" ry="12" fill="#2b1a10" opacity=".14"/>
+        <clipPath id="inside"><path d="M88 60H312L284 394Q282 412 264 412H136Q118 412 116 394Z"/></clipPath>
+        <g clip-path="url(#inside)"><g id="fill">
         <path class="liquid" d="M97 150H303L282 392Q280 408 264 408H136Q120 408 118 392Z"/>
         <g fill="#fff" opacity=".34">
           <rect x="128" y="162" width="66" height="66" rx="10" transform="rotate(-12 161 195)"/>
@@ -78,6 +122,7 @@ footer p + p { margin-top: .75rem; }
           <rect x="158" y="246" width="62" height="62" rx="10" transform="rotate(8 189 277)"/>
         </g>
         <g fill="#fff" opacity=".65"><circle cx="150" cy="350" r="5"/><circle cx="238" cy="330" r="6"/><circle cx="212" cy="372" r="4"/><circle cx="256" cy="284" r="4"/><circle cx="178" cy="332" r="3"/></g>
+        </g></g>
         <path d="M88 60H312L284 394Q282 412 264 412H136Q118 412 116 394Z" fill="#fff" fill-opacity=".2" stroke="#2b1a10" stroke-width="5" stroke-linejoin="round"/>
         <g class="garnish on" data-g="straw"><path d="M218 148L262 12" stroke="#fffaf3" stroke-width="16" stroke-linecap="round"/><path d="M218 148L262 12" stroke="#2b1a10" stroke-width="16" stroke-dasharray="10 22" opacity=".8"/></g>
         <g class="garnish" data-g="berries"><g fill="#34489c"><circle cx="258" cy="66" r="30"/><circle cx="310" cy="78" r="30"/><circle cx="286" cy="34" r="30"/></g><g fill="#1d2a66"><circle cx="258" cy="58" r="9"/><circle cx="312" cy="70" r="9"/><circle cx="287" cy="25" r="9"/></g></g>
@@ -86,9 +131,43 @@ footer p + p { margin-top: .75rem; }
         <g class="garnish" data-g="apricot"><circle cx="262" cy="64" r="40" fill="#f2993a"/><path d="M262 25Q242 60 262 103" fill="none" stroke="#c46a14" stroke-width="4"/><path d="M290 44Q322 24 354 44Q356 88 322 112Q288 88 290 44Z" fill="#dc3545"/><path d="M294 42L306 22L322 34L338 22L350 42L322 50Z" fill="#2f7d46"/><g fill="#ffe08a"><circle cx="308" cy="66" r="3"/><circle cx="334" cy="66" r="3"/><circle cx="321" cy="86" r="3"/></g></g>
         <g class="garnish" data-g="peach"><circle cx="292" cy="68" r="50" fill="#f9c9b0"/><path d="M292 18A50 50 0 0 1 292 118Q326 68 292 18Z" fill="#ec8a7c"/><path d="M292 20Q296 0 330 0Q326 24 292 20Z" fill="#2f7d46"/></g>
       </svg>
+      </button>
+      <p class="hint" id="hint">Touchez le verre, ou glissez pour changer</p>
+      </div>
     </div>
     <div class="picker" id="picker" role="group" aria-label="Choisir une saveur"></div>
   </div>
+</section>
+
+<section class="quiz">
+  <form class="wrap" id="quiz">
+    <h2>Quel verre pour vous ?</h2>
+    <div class="questions">
+      <fieldset><legend>Un fruit ?</legend>
+        <label><input type="radio" name="fruit" value="none" required> Aucun, le goût classique</label>
+        <label><input type="radio" name="fruit" value="berry" required> Baies et fraises</label>
+        <label><input type="radio" name="fruit" value="juicy" required> Pastèque et pêche</label>
+        <label><input type="radio" name="fruit" value="exotic" required> Fruits exotiques</label>
+      </fieldset>
+      <fieldset><legend>Du sucre ?</legend>
+        <label><input type="radio" name="sugar" value="with" required> Oui</label>
+        <label><input type="radio" name="sugar" value="without" required> Non</label>
+        <label><input type="radio" name="sugar" value="any" required> Peu importe</label>
+      </fieldset>
+      <fieldset><legend>Quel style ?</legend>
+        <label><input type="radio" name="style" value="bold" required> Franc</label>
+        <label><input type="radio" name="style" value="soft" required> Délicat</label>
+      </fieldset>
+    </div>
+    <button class="action">Trouver mon verre</button>
+    <p class="result" id="result" role="status"></p>
+  </form>
+</section>
+
+<section class="wrap ranking">
+  <h2>Votre classement</h2>
+  <p id="empty">Notez une saveur en haut de la page pour commencer.</p>
+  <ol id="ranking"></ol>
 </section>
 
 <section class="wrap compare">
@@ -114,6 +193,8 @@ footer p + p { margin-top: .75rem; }
 
 <script>
 // Pour ajouter une saveur : une ligne ici suffit.
+// Pour remplacer le dessin par votre photo, ajoutez par exemple : image: 'images/myrtille.png'
+// N'utilisez que des images dont vous avez les droits. Si le fichier manque, le dessin reste affiché.
 const flavors = [
   { short: 'Original', product: 'Red Bull Energy Drink', taste: 'L’original', note: 'Doux et acidulé à la fois. C’est le goût de référence, celui auquel on compare tous les autres.', bg: '#f6d489', drink: '#d98a12', garnish: 'straw' },
   { short: 'Sugarfree', product: 'Red Bull Sugarfree', taste: 'Sans sucres', note: 'La version sans sucres, adoucie avec des édulcorants. Un profil plus léger que l’original.', bg: '#cfe3e6', drink: '#e3b04b', garnish: 'straw' },
@@ -127,13 +208,67 @@ const flavors = [
 const byId = id => document.getElementById(id);
 const picker = byId('picker');
 
+const photo = byId('photo');
+const drawing = document.querySelector('.glass');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const STORE = 'huit-verres-notes';
+let current = 0;
+let ratings = {};
+try { ratings = JSON.parse(localStorage.getItem(STORE)) || {}; } catch { /* stockage indisponible */ }
+
+function showPhoto(visible) {
+  photo.toggleAttribute('hidden', !visible);
+  drawing.toggleAttribute('hidden', visible);
+}
+photo.addEventListener('load', () => showPhoto(true));
+photo.addEventListener('error', () => showPhoto(false));
+
+function renderRatings() {
+  const score = ratings[flavors[current].short] || 0;
+  [...byId('rating').querySelectorAll('button')].forEach((b, i) => {
+    b.textContent = i < score ? '★' : '☆';
+    b.setAttribute('aria-pressed', String(i + 1 === score));
+  });
+  const rated = flavors.filter(f => ratings[f.short]).sort((a, b) => ratings[b.short] - ratings[a.short]);
+  byId('empty').hidden = rated.length > 0;
+  byId('ranking').replaceChildren(...rated.map(f => {
+    const li = document.createElement('li');
+    const stars = document.createElement('span');
+    stars.textContent = `${ratings[f.short]} / 5`;
+    li.append(f.taste, stars);
+    return li;
+  }));
+}
+
+function fizz() {
+  if (calm.matches) return;
+  for (let i = 0; i < 14; i++) {
+    const bubble = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    const y = 300 + Math.random() * 90;
+    for (const [k, v] of Object.entries({ cx: 130 + Math.random() * 140, cy: y, r: 3 + Math.random() * 6, fill: '#fff', class: 'fizz' })) bubble.setAttribute(k, v);
+    bubble.style.setProperty('--rise', `${155 - y}px`);
+    bubble.style.animationDelay = `${Math.random() * .4}s`;
+    bubble.addEventListener('animationend', () => bubble.remove());
+    byId('fill').append(bubble);
+  }
+}
+
 function show(index) {
+  current = (index + flavors.length) % flavors.length;
+  index = current;
   const flavor = flavors[index];
   for (const key of ['product', 'taste', 'note']) byId(key).textContent = flavor[key];
   document.documentElement.style.setProperty('--bg', flavor.bg);
   document.documentElement.style.setProperty('--drink', flavor.drink);
   document.querySelectorAll('.garnish').forEach(g => g.classList.toggle('on', g.dataset.g === flavor.garnish));
   [...picker.children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)));
+  showPhoto(false);
+  if (flavor.image) photo.src = flavor.image; else photo.removeAttribute('src');
+  const fill = byId('fill');
+  fill.classList.remove('pour');
+  fill.getBoundingClientRect(); // relance l'animation
+  fill.classList.add('pour');
+  renderRatings();
 }
 
 flavors.forEach((flavor, index) => {
@@ -144,6 +279,53 @@ flavors.forEach((flavor, index) => {
   button.append(dot, flavor.short);
   button.addEventListener('click', () => show(index));
   picker.append(button);
+});
+for (let score = 1; score <= 5; score++) {
+  const star = document.createElement('button');
+  star.type = 'button';
+  star.setAttribute('aria-label', `${score} sur 5`);
+  star.addEventListener('click', () => {
+    const name = flavors[current].short;
+    if (ratings[name] === score) delete ratings[name]; else ratings[name] = score;
+    try { localStorage.setItem(STORE, JSON.stringify(ratings)); } catch { /* stockage indisponible */ }
+    renderRatings();
+  });
+  byId('rating').append(star);
+}
+
+// Glisser change de saveur, toucher fait pétiller.
+let startX = null;
+let swiped = false;
+byId('visual').addEventListener('pointerdown', e => { startX = e.clientX; swiped = false; });
+window.addEventListener('pointerup', e => {
+  if (startX === null) return;
+  const move = e.clientX - startX;
+  startX = null;
+  if (Math.abs(move) > 45) { swiped = true; show(current + (move < 0 ? 1 : -1)); }
+});
+window.addEventListener('pointercancel', () => { startX = null; });
+photo.draggable = false;
+byId('glass').addEventListener('click', () => { if (!swiped) fizz(); swiped = false; });
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input') || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowRight') show(current + 1);
+  if (e.key === 'ArrowLeft') show(current - 1);
+});
+
+const choices = {
+  none: { with: ['Original', 'Original'], without: ['Zero', 'Sugarfree'], any: ['Original', 'Sugarfree'] },
+  berry: ['Myrtille', 'Abricot-fraise'],
+  juicy: ['Pastèque', 'Pêche'],
+  exotic: ['Tropical', 'Tropical']
+};
+byId('quiz').addEventListener('submit', e => {
+  e.preventDefault();
+  const { fruit, sugar, style } = Object.fromEntries(new FormData(e.target));
+  const pair = fruit === 'none' ? choices.none[sugar] : choices[fruit];
+  const index = flavors.findIndex(f => f.short === pair[style === 'bold' ? 0 : 1]);
+  show(index);
+  const warning = fruit !== 'none' && sugar === 'without' ? ' Cette édition peut contenir du sucre : vérifiez l’étiquette.' : '';
+  byId('result').textContent = `Votre verre : ${flavors[index].taste} (${flavors[index].product}).${warning}`;
 });
 show(0);
 </script>
