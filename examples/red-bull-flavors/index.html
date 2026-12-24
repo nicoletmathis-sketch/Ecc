@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Huit verres : guide non officiel des saveurs Red Bull</title>
+<meta name="claude:search" content="Guide indépendant et non officiel pour comparer huit saveurs de Red Bull. On choisit une saveur, un verre illustré se remplit et change de couleur, on répond à un petit quiz de goût et on note ses préférées. Page colorée, en français, avec des dessins originaux.">
 <meta name="description" content="Un guide indépendant pour comparer huit saveurs de Red Bull.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
 <style>
-:root { --bg: #f6d489; --drink: #d98a12; --ink: #2b1a10; --paper: #fffaf3; }
+:root { color-scheme: light; --bg: #f6d489; --drink: #d98a12; --ink: #2b1a10; --paper: #fffaf3; }
 * { box-sizing: border-box; margin: 0; }
 body { font: 400 1.0625rem/1.55 "Bricolage Grotesque", "Trebuchet MS", sans-serif; color: var(--ink); background: var(--paper); }
 .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
@@ -144,19 +145,19 @@ footer p + p { margin-top: .75rem; }
     <h2>Quel verre pour vous ?</h2>
     <div class="questions">
       <fieldset><legend>Un fruit ?</legend>
-        <label><input type="radio" name="fruit" value="none" required> Aucun, le goût classique</label>
-        <label><input type="radio" name="fruit" value="berry" required> Baies et fraises</label>
-        <label><input type="radio" name="fruit" value="juicy" required> Pastèque et pêche</label>
-        <label><input type="radio" name="fruit" value="exotic" required> Fruits exotiques</label>
+        <label><input type="radio" id="fruit-none" name="fruit" value="none" required> Aucun, le goût classique</label>
+        <label><input type="radio" id="fruit-berry" name="fruit" value="berry" required> Baies et fraises</label>
+        <label><input type="radio" id="fruit-juicy" name="fruit" value="juicy" required> Pastèque et pêche</label>
+        <label><input type="radio" id="fruit-exotic" name="fruit" value="exotic" required> Fruits exotiques</label>
       </fieldset>
       <fieldset><legend>Du sucre ?</legend>
-        <label><input type="radio" name="sugar" value="with" required> Oui</label>
-        <label><input type="radio" name="sugar" value="without" required> Non</label>
-        <label><input type="radio" name="sugar" value="any" required> Peu importe</label>
+        <label><input type="radio" id="sugar-with" name="sugar" value="with" required> Oui</label>
+        <label><input type="radio" id="sugar-without" name="sugar" value="without" required> Non</label>
+        <label><input type="radio" id="sugar-any" name="sugar" value="any" required> Peu importe</label>
       </fieldset>
       <fieldset><legend>Quel style ?</legend>
-        <label><input type="radio" name="style" value="bold" required> Franc</label>
-        <label><input type="radio" name="style" value="soft" required> Délicat</label>
+        <label><input type="radio" id="style-bold" name="style" value="bold" required> Franc</label>
+        <label><input type="radio" id="style-soft" name="style" value="soft" required> Délicat</label>
       </fieldset>
     </div>
     <button class="action">Trouver mon verre</button>
@@ -328,6 +329,12 @@ byId('quiz').addEventListener('submit', e => {
   byId('result').textContent = `Votre verre : ${flavors[index].taste} (${flavors[index].product}).${warning}`;
 });
 show(0);
+</script>
+<script type="module">const h=self.claude?.hot;
+// Garde les réponses du quiz quand une nouvelle version recharge la page.
+const fields = () => [...document.querySelectorAll('#quiz input')];
+document.getElementById('quiz').addEventListener('input', () => h?.snapshot(() => ({ picked: fields().filter(f => f.checked).map(f => f.id) })));
+h?.ready(data => fields().forEach(f => { if (data?.picked?.includes(f.id)) f.checked = true; }));
 </script>
 </body>
 </html>
