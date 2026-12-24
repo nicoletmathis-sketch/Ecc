@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huit verres : guide non officiel des saveurs Red Bull</title>
+<meta name="description" content="Un guide indépendant pour comparer huit saveurs de Red Bull.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
+<style>
+:root { --bg: #f6d489; --drink: #d98a12; --ink: #2b1a10; --paper: #fffaf3; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 400 1.0625rem/1.55 "Bricolage Grotesque", "Trebuchet MS", sans-serif; color: var(--ink); background: var(--paper); }
+.wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+h1, h2 { line-height: 1.02; letter-spacing: -.03em; font-weight: 800; text-wrap: balance; }
+
+.tasting { background: var(--bg); transition: background-color .45s; }
+.tasting .wrap { min-height: min(100svh, 860px); display: flex; flex-direction: column; padding-block: 1.5rem 2rem; }
+header { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+header h1 { font-size: 1.25rem; letter-spacing: -.01em; }
+.stage { flex: 1; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 2rem; padding-block: 1.5rem; }
+.stage h2 { font-size: clamp(3rem, 8vw, 6.25rem); }
+.product { font-weight: 600; font-size: 1.25rem; margin-bottom: .75rem; }
+.note { max-width: 34ch; font-size: 1.25rem; line-height: 1.45; margin-top: 1.25rem; min-height: 5.8em; }
+.glass { width: 100%; height: min(54vh, 460px); min-height: 260px; }
+.liquid { fill: var(--drink); transition: fill .45s; }
+.garnish { display: none; }
+.garnish.on { display: block; }
+
+.picker { display: grid; grid-template-columns: repeat(8, 1fr); gap: .5rem; }
+.picker button { font: inherit; font-weight: 600; font-size: .95rem; line-height: 1.2; color: var(--ink); background: var(--paper); border: 2px solid transparent; border-radius: 12px; padding: .75rem .5rem; min-height: 5rem; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left; }
+.picker i { width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--dot); }
+.picker button:hover { border-color: rgb(43 26 16 / .35); }
+.picker button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.compare { padding-block: 5rem; display: grid; grid-template-columns: 1fr 1.6fr; gap: 3rem; }
+.compare h2 { font-size: clamp(2rem, 4vw, 3rem); }
+.compare p { margin-top: 1rem; max-width: 40ch; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 1rem .75rem 1rem 0; border-bottom: 1px solid rgb(43 26 16 / .2); vertical-align: top; }
+thead th { font-weight: 400; padding-top: 0; }
+tbody th { font-weight: 800; }
+footer { background: var(--ink); color: var(--paper); padding-block: 2.5rem; }
+footer p { max-width: 70ch; }
+footer p + p { margin-top: .75rem; }
+
+@media (max-width: 800px) {
+  .tasting .wrap { min-height: 0; }
+  .stage { grid-template-columns: 1fr; gap: .5rem; }
+  .glass { height: 270px; order: -1; }
+  .note { min-height: 6em; font-size: 1.125rem; }
+  .picker { grid-template-columns: repeat(2, 1fr); }
+  .picker button { min-height: 3.25rem; flex-direction: row; align-items: center; justify-content: flex-start; gap: .6rem; }
+  .compare { grid-template-columns: 1fr; padding-block: 3.5rem; gap: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+<section class="tasting">
+  <div class="wrap">
+    <header><h1>Huit verres</h1><p>Guide non officiel des saveurs Red Bull</p></header>
+    <div class="stage">
+      <div aria-live="polite">
+        <p class="product" id="product">Red Bull Energy Drink</p>
+        <h2 id="taste">L’original</h2>
+        <p class="note" id="note">Doux et acidulé à la fois. C’est le goût de référence, celui auquel on compare tous les autres.</p>
+      </div>
+      <svg class="glass" viewBox="0 0 400 440" aria-hidden="true">
+        <ellipse cx="200" cy="418" rx="112" ry="12" fill="#2b1a10" opacity=".14"/>
+        <path class="liquid" d="M97 150H303L282 392Q280 408 264 408H136Q120 408 118 392Z"/>
+        <g fill="#fff" opacity=".34">
+          <rect x="128" y="162" width="66" height="66" rx="10" transform="rotate(-12 161 195)"/>
+          <rect x="208" y="172" width="66" height="66" rx="10" transform="rotate(16 241 205)"/>
+          <rect x="158" y="246" width="62" height="62" rx="10" transform="rotate(8 189 277)"/>
+        </g>
+        <g fill="#fff" opacity=".65"><circle cx="150" cy="350" r="5"/><circle cx="238" cy="330" r="6"/><circle cx="212" cy="372" r="4"/><circle cx="256" cy="284" r="4"/><circle cx="178" cy="332" r="3"/></g>
+        <path d="M88 60H312L284 394Q282 412 264 412H136Q118 412 116 394Z" fill="#fff" fill-opacity=".2" stroke="#2b1a10" stroke-width="5" stroke-linejoin="round"/>
+        <g class="garnish on" data-g="straw"><path d="M218 148L262 12" stroke="#fffaf3" stroke-width="16" stroke-linecap="round"/><path d="M218 148L262 12" stroke="#2b1a10" stroke-width="16" stroke-dasharray="10 22" opacity=".8"/></g>
+        <g class="garnish" data-g="berries"><g fill="#34489c"><circle cx="258" cy="66" r="30"/><circle cx="310" cy="78" r="30"/><circle cx="286" cy="34" r="30"/></g><g fill="#1d2a66"><circle cx="258" cy="58" r="9"/><circle cx="312" cy="70" r="9"/><circle cx="287" cy="25" r="9"/></g></g>
+        <g class="garnish" data-g="melon" transform="rotate(18 290 70)"><path d="M210 40H370A80 80 0 0 1 210 40Z" fill="#2f7d46"/><path d="M221 40H359A69 69 0 0 1 221 40Z" fill="#f7f0d2"/><path d="M229 40H351A61 61 0 0 1 229 40Z" fill="#e8434f"/><g fill="#2b1a10"><ellipse cx="262" cy="56" rx="3.5" ry="6"/><ellipse cx="290" cy="72" rx="3.5" ry="6"/><ellipse cx="318" cy="56" rx="3.5" ry="6"/></g></g>
+        <g class="garnish" data-g="tropical"><circle cx="294" cy="66" r="54" fill="#e08a00"/><circle cx="294" cy="66" r="45" fill="#ffe08a"/><g stroke="#e08a00" stroke-width="5"><path d="M294 24V108M252 66H336M264 36L324 96M324 36L264 96"/></g><circle cx="294" cy="66" r="13" fill="#fffaf3"/></g>
+        <g class="garnish" data-g="apricot"><circle cx="262" cy="64" r="40" fill="#f2993a"/><path d="M262 25Q242 60 262 103" fill="none" stroke="#c46a14" stroke-width="4"/><path d="M290 44Q322 24 354 44Q356 88 322 112Q288 88 290 44Z" fill="#dc3545"/><path d="M294 42L306 22L322 34L338 22L350 42L322 50Z" fill="#2f7d46"/><g fill="#ffe08a"><circle cx="308" cy="66" r="3"/><circle cx="334" cy="66" r="3"/><circle cx="321" cy="86" r="3"/></g></g>
+        <g class="garnish" data-g="peach"><circle cx="292" cy="68" r="50" fill="#f9c9b0"/><path d="M292 18A50 50 0 0 1 292 118Q326 68 292 18Z" fill="#ec8a7c"/><path d="M292 20Q296 0 330 0Q326 24 292 20Z" fill="#2f7d46"/></g>
+      </svg>
+    </div>
+    <div class="picker" id="picker" role="group" aria-label="Choisir une saveur"></div>
+  </div>
+</section>
+
+<section class="wrap compare">
+  <div>
+    <h2>Avec ou sans sucres ?</h2>
+    <p>Trois versions sans fruit affiché, et une vraie différence : le sucre. Sugarfree et Zero n’en contiennent pas, mais n’ont pas le même goût.</p>
+  </div>
+  <table>
+    <thead><tr><th scope="col">Pour 250 ml</th><th scope="col">Sucres</th><th scope="col">Caféine</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Energy Drink</th><td>27 g</td><td>80 mg</td></tr>
+      <tr><th scope="row">Sugarfree</th><td>0 g</td><td>80 mg</td></tr>
+      <tr><th scope="row">Zero</th><td>0 g</td><td>80 mg</td></tr>
+    </tbody>
+  </table>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p>Teneur élevée en caféine. Déconseillé aux enfants et aux femmes enceintes ou allaitantes. À consommer avec modération.</p>
+  <p>Site indépendant, sans lien avec Red Bull GmbH. Red Bull est une marque de son propriétaire. Les saveurs disponibles changent selon le pays et la saison ; l’étiquette fait foi.</p>
+</div></footer>
+
+<script>
+// Pour ajouter une saveur : une ligne ici suffit.
+const flavors = [
+  { short: 'Original', product: 'Red Bull Energy Drink', taste: 'L’original', note: 'Doux et acidulé à la fois. C’est le goût de référence, celui auquel on compare tous les autres.', bg: '#f6d489', drink: '#d98a12', garnish: 'straw' },
+  { short: 'Sugarfree', product: 'Red Bull Sugarfree', taste: 'Sans sucres', note: 'La version sans sucres, adoucie avec des édulcorants. Un profil plus léger que l’original.', bg: '#cfe3e6', drink: '#e3b04b', garnish: 'straw' },
+  { short: 'Zero', product: 'Red Bull Zero', taste: 'Zéro sucre', note: 'Sans sucres aussi, mais avec une recette et un goût différents de la Sugarfree.', bg: '#dcd8d0', drink: '#c98f2c', garnish: 'straw' },
+  { short: 'Myrtille', product: 'The Blue Edition', taste: 'Myrtille', note: 'Un goût de baies, rond et fruité. Pour ceux qui aiment les fruits des bois.', bg: '#b9c6f2', drink: '#5a4fb0', garnish: 'berries' },
+  { short: 'Pastèque', product: 'The Red Edition', taste: 'Pastèque', note: 'Le fruit de l’été en version pétillante. À servir très frais.', bg: '#f9b9b4', drink: '#e2404d', garnish: 'melon' },
+  { short: 'Tropical', product: 'The Yellow Edition', taste: 'Fruits tropicaux', note: 'Un mélange de fruits exotiques, ensoleillé et généreux.', bg: '#ffe169', drink: '#f2a900', garnish: 'tropical' },
+  { short: 'Abricot-fraise', product: 'The Apricot Edition', taste: 'Abricot et fraise', note: 'Deux fruits du verger et du jardin réunis dans le même verre.', bg: '#ffc794', drink: '#ec7430', garnish: 'apricot' },
+  { short: 'Pêche', product: 'The Peach Edition', taste: 'Pêche blanche', note: 'De la pêche blanche, un zeste d’agrumes et une légère touche florale.', bg: '#fbd3c4', drink: '#f0957f', garnish: 'peach' }
+];
+const byId = id => document.getElementById(id);
+const picker = byId('picker');
+
+function show(index) {
+  const flavor = flavors[index];
+  for (const key of ['product', 'taste', 'note']) byId(key).textContent = flavor[key];
+  document.documentElement.style.setProperty('--bg', flavor.bg);
+  document.documentElement.style.setProperty('--drink', flavor.drink);
+  document.querySelectorAll('.garnish').forEach(g => g.classList.toggle('on', g.dataset.g === flavor.garnish));
+  [...picker.children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)));
+}
+
+flavors.forEach((flavor, index) => {
+  const button = document.createElement('button');
+  const dot = document.createElement('i');
+  button.type = 'button';
+  dot.style.setProperty('--dot', flavor.drink);
+  button.append(dot, flavor.short);
+  button.addEventListener('click', () => show(index));
+  picker.append(button);
+});
+show(0);
+</script>
+</body>
+</html>
